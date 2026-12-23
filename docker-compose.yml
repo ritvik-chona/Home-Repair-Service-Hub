@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: home-repair-postgres
+    environment:
+      POSTGRES_DB: home_repair_service_hub
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - home-repair-pgdata:/var/lib/postgresql/data
+
+volumes:
+  home-repair-pgdata:
